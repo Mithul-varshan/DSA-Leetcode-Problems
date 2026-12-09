@@ -1,12 +1,11 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int sum = 0;
+        int sum =0;
         int max = Integer.MIN_VALUE;
-        if(nums.length ==1) return nums[0];
         for(int i=0;i<nums.length;i++){
             sum+=nums[i];
             max = Math.max(max,sum);
-            if(sum < 0) sum=0;
+            if(sum < 0) sum = 0; // kadanes algorithm(here running sum reduces if -ve number is kept so we set it to 0 whe  < 0)
         }
         return max;
     }
