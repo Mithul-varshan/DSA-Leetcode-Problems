@@ -1,14 +1,14 @@
 class Solution {
     public int maxProduct(int[] nums) {
-        int prefix = 1, suffix = 1, ans = Integer.MIN_VALUE;
-        for(int i=0;i<nums.length;i++){
-            if(prefix == 0)prefix = 1;
-            if(suffix == 0)suffix = 1;
+        int max = Integer.MIN_VALUE;
 
-            prefix = prefix*nums[i];
-            suffix = suffix*nums[nums.length-i-1];
-            ans = Math.max(ans,Math.max(prefix,suffix));
+        for(int i=0;i<nums.length;i++){
+            int product = 1;
+            for(int j=i;j<nums.length;j++){
+                product*=nums[j];
+                max = Math.max(max,product);
+            }
         }
-        return ans;
+        return max;
     }
 }
