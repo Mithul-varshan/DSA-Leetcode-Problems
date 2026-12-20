@@ -6,14 +6,19 @@ class Solution {
             if(ch == '(' || ch == '{' || ch == '['){
                 stack.push(ch);
             }
-            else if((!stack.isEmpty()) &&  
-                 (ch == ')' && stack.pop() == '(' ||
-                 ch == '}' && stack.pop() == '{' ||
-                 ch == ']' && stack.pop() == '[' )
+            else if (
+                !stack.isEmpty() && 
+                (
+                    ch == ')' && stack.pop() == '(' ||
+                    ch == ']' && stack.pop() == '[' ||
+                    ch == '}' && stack.pop() == '{'
+                )
             ){
                 continue;
             }
-            else return false;
+            else{
+                return false;
+            }
         }
         return stack.isEmpty();
     }
